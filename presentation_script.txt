@@ -1,0 +1,60 @@
+GAS RESOURCE TRACKER - TECHNICAL PRESENTATION SCRIPT
+
+--- PART 1: SYSTEM DEMONSTRATION & SCHEMA ---
+
+[SCREEN: Database Schema / Diagram]
+SPEAK: "The Gas Resource Tracker is a mobile inventory system built using React Native and SQLite. 
+The database schema consists of five normalized entities: Users, Resources, Locations, StorageTanks, 
+and Transactions. We maintain data integrity through Primary and Foreign Key constraints without the 
+use of an ORM."
+
+[SCREEN: Login & Dashboard]
+SPEAK: "The application features a secure Login system. Upon authentication, users are directed to the 
+Dashboard, which displays real-time inventory metrics. These metrics are calculated dynamically using 
+SQL aggregation functions to ensure the UI always reflects the current state of the database."
+
+[SCREEN: Report Screen - Search/Filter]
+SPEAK: "The Report page provides full search and filter functionality. Users can query the transaction 
+history by personnel, resource type, or location. This view is powered by multi-table JOINs to consolidate 
+data from across the schema into a single, readable audit log."
+
+[SCREEN: Add Transaction - CRUD]
+SPEAK: "The system supports standard CRUD operations. When a new fuel transaction is recorded, 
+the application executes a multi-step database operation: an INSERT into the Transactions 
+table followed by an immediate UPDATE to the StorageTanks table to synchronize inventory levels."
+
+
+--- PART 2: SQL IMPLEMENTATION SHOWCASE ---
+
+[CODE: src/database.js - Table Schema]
+SPEAK: "The database is initialized with raw SQL. We define our five tables here, setting up the 
+relationships between our storage tanks, the resources they contain, and the users performing the 
+transactions. This manual schema definition allows for precise control over data types and constraints."
+
+[CODE: src/database.js - Aggregations (Lines 157-160)]
+SPEAK: "For the dashboard, we utilize four distinct aggregation functions. We use SUM() 
+to calculate total inventory volume, AVG() for mean capacity across all tanks, 
+and MAX() and MIN() to identify peak usage and low-stock alerts. These calculations are 
+performed entirely within the database engine for optimal performance."
+
+[CODE: src/database.js - Multi-Table JOINs (Lines 184-202)]
+SPEAK: "The audit report query implements a multi-table JOIN involving five entities. We join 
+the Transactions table with Users, Resources, Locations, and StorageTanks. This allows 
+us to map foreign keys to their descriptive values, such as displaying a user's full name instead 
+of just their ID, within a single execution."
+
+[CODE: src/database.js - Subqueries (Lines 163-169)]
+SPEAK: "We have implemented three subqueries for complex data retrieval. The first subquery 
+identifies the most active tank ID, which is then used by the outer query to fetch associated 
+resource data. Two additional subqueries are used for location-based filtering and transaction count 
+summaries, demonstrating nested query logic."
+
+[CODE: src/database.js - Common Table Expression (Lines 232-243)]
+SPEAK: "Finally, we utilize a Common Table Expression named 'MonthlyStats'. 
+This CTE generates a temporary result set that aggregates transaction data by month. 
+This enables us to calculate complex trends, such as net fuel change and consumption rates, 
+without the overhead of multiple separate queries."
+
+SPEAK: "This concludes the technical overview of the Gas Resource Tracker. All required SQL 
+features, including Aggregations, JOINs, Subqueries, and CTEs, have been integrated to 
+create a robust and efficient inventory management system. Thank you."

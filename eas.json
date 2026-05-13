@@ -1,0 +1,17 @@
+{
+  "cli": {
+    "version": ">= 14.7.0"
+  },
+  "build": {
+    "preview": {
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "apk"
+      }
+    }
+  }
+}

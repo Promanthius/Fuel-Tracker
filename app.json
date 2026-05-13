@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "fuel-tracker",
+    "name": "Fuel-Tracker",
     "slug": "fuel-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/custom-icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
@@ -16,14 +16,24 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.gasresourcetracker.app",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/custom-icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "@react-native-community/datetimepicker"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "90c4078f-7676-4d37-9707-7af96800bcb4"
+      }
     }
   }
 }
